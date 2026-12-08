@@ -1,0 +1,7 @@
+# evolance.ch, page statique servie depuis le dossier « evolance » de l'hébergement OVH transmission-pme.ch.
+# Une règle héritée du dossier parent renvoyait « / » vers « /fr/ » (absent) : les règles de réécriture
+# de ce dossier remplacent celles du parent, et « / » sert index.html.
+DirectoryIndex index.html
+Options -Indexes
+RewriteEngine On
+RewriteRule ^$ index.html [L]
