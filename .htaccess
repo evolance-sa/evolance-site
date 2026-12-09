@@ -4,6 +4,11 @@
 DirectoryIndex index.html
 Options -Indexes
 RewriteEngine On
+# Robots refusés par robots.txt, servis « interdit » s'ils l'ignorent (doctrine « Sécurité et référencement des sites », 09.12.2026).
+# Ne vise que les robots d'entraînement, d'aspiration et d'analyse SEO : moteurs et assistants passent. robots.txt reste lisible.
+RewriteCond %{REQUEST_URI} !^/robots\.txt$
+RewriteCond %{HTTP_USER_AGENT} (GPTBot|ClaudeBot|anthropic-ai|MistralAI-Training|CCBot|Bytespider|meta-externalagent|FacebookBot|cohere-ai|cohere-training-data-crawler|Diffbot|ImagesiftBot|Omgilibot|Amazonbot|AI2Bot|AhrefsBot|SemrushBot|MJ12bot|DotBot|DataForSeoBot|Scrapy|HTTrack) [NC]
+RewriteRule ^ - [F,L]
 # Comme platzo.ch : tout passe en https, et www.evolance.ch renvoie à evolance.ch.
 RewriteCond %{SERVER_PORT} 80 [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
